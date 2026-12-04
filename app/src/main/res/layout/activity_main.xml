@@ -16,13 +16,15 @@
         android:id="@+id/tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface"
+        android:background="@color/bg"
         android:elevation="16dp"
         android:outlineProvider="bounds"
         android:paddingTop="4dp"
         android:paddingBottom="4dp"
+        app:tabBackground="@color/bg"
         app:tabGravity="fill"
+        app:tabIndicatorColor="@color/transparent"
         app:tabIndicatorHeight="0dp"
         app:tabMode="fixed"
-        app:tabRippleColor="@null" />
+        app:tabRippleColor="@color/transparent" />
 </LinearLayout>
