@@ -199,9 +199,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="14dp"
-                    android:paddingTop="8dp"
+                    android:paddingTop="5dp"
                     android:paddingEnd="14dp"
-                    android:paddingBottom="8dp"
+                    android:paddingBottom="5dp"
                     android:textSize="13sp" />
 
                 <TextView
@@ -213,9 +213,9 @@
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/text_primary"
                     android:paddingStart="14dp"
-                    android:paddingTop="8dp"
+                    android:paddingTop="5dp"
                     android:paddingEnd="14dp"
-                    android:paddingBottom="8dp"
+                    android:paddingBottom="5dp"
                     android:textSize="13sp" />
 
                 <TextView
@@ -227,9 +227,9 @@
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/text_primary"
                     android:paddingStart="14dp"
-                    android:paddingTop="8dp"
+                    android:paddingTop="5dp"
                     android:paddingEnd="14dp"
-                    android:paddingBottom="8dp"
+                    android:paddingBottom="5dp"
                     android:textSize="13sp" />
 
                 <TextView
@@ -241,9 +241,9 @@
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/text_primary"
                     android:paddingStart="14dp"
-                    android:paddingTop="8dp"
+                    android:paddingTop="5dp"
                     android:paddingEnd="14dp"
-                    android:paddingBottom="8dp"
+                    android:paddingBottom="5dp"
                     android:textSize="13sp" />
             </LinearLayout>
         </HorizontalScrollView>
