@@ -8,7 +8,9 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import android.view.Window;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.pennytrack.R;
@@ -108,22 +110,32 @@ public class BudgetFragment extends Fragment {
     }
 
     private void showOptions(Budget bud) {
-        new MaterialAlertDialogBuilder(requireContext())
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(bud.categoryName + " budget")
                 .setItems(new String[]{"Edit budget", "Delete budget"}, (d, which) -> {
                     if (which == 0) {
                         BudgetFormDialog.show(requireContext(), bud, bud.month, bud.year);
                     } else {
-                        new MaterialAlertDialogBuilder(requireContext())
+                        AlertDialog delDialog = new MaterialAlertDialogBuilder(requireContext())
                                 .setTitle("Delete budget?")
                                 .setMessage("Only this month's budget for " + bud.categoryName
                                         + " is removed. Other months are not affected.")
                                 .setPositiveButton("Delete", (dd, w) -> repo.deleteBudget(bud))
                                 .setNegativeButton("Cancel", null)
-                                .show();
+                                .create();
+                        delDialog.show();
+                        Window w = delDialog.getWindow();
+                        if (w != null) {
+                            w.setBackgroundDrawableResource(R.drawable.bg_dialog);
+                        }
                     }
                 })
-                .show();
+                .create();
+        dialog.show();
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(R.drawable.bg_dialog);
+        }
     }
 
     @Override
