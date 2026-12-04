@@ -3,6 +3,8 @@ package com.example.pennytrack.ui.dialogs;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -55,6 +57,12 @@ public final class BudgetWarningDialog {
                 .setNegativeButton("Back", (d, w) -> show(ctx, category, budget, previous, resulting, l))
                 .create();
         dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawableResource(android.R.color.transparent);
+            int width = (int) (ctx.getResources().getDisplayMetrics().widthPixels * 0.94f);
+            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
 
         // Override the click so the dialog stays open when the input is invalid
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {

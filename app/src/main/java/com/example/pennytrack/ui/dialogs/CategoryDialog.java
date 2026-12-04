@@ -3,6 +3,8 @@ package com.example.pennytrack.ui.dialogs;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.Toast;
@@ -67,6 +69,13 @@ public final class CategoryDialog {
         dialog.setOnDismissListener(x -> {
             if (!created[0]) cb.onResult(null);
         });
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawableResource(android.R.color.transparent);
+            int width = (int) (ctx.getResources().getDisplayMetrics().widthPixels * 0.94f);
+            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
 
         b.btnCancel.setOnClickListener(v -> dialog.dismiss());
         b.btnCreate.setOnClickListener(v -> {

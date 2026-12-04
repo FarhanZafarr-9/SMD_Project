@@ -8,6 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 
 import com.example.pennytrack.R;
 import com.example.pennytrack.utils.DateUtils;
@@ -48,6 +49,7 @@ public final class MonthYearPicker {
         AlertDialog dialog = new MaterialAlertDialogBuilder(ctx)
                 .setTitle("Select month and year")
                 .setView(row)
+                .setBackground(ContextCompat.getDrawable(ctx, R.drawable.bg_dialog))
                 .setPositiveButton("OK", (d, w) ->
                         cb.onPicked(spMonth.getSelectedItemPosition(), base + spYear.getSelectedItemPosition()))
                 .setNegativeButton("Cancel", null)
@@ -55,7 +57,6 @@ public final class MonthYearPicker {
         dialog.show();
         Window window = dialog.getWindow();
         if (window != null) {
-            window.setBackgroundDrawableResource(android.R.color.transparent);
             int width = (int) (ctx.getResources().getDisplayMetrics().widthPixels * 0.94f);
             window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
