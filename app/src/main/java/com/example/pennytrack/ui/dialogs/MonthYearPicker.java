@@ -1,9 +1,13 @@
 package com.example.pennytrack.ui.dialogs;
 
 import android.content.Context;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.ArrayAdapter;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.example.pennytrack.R;
 import com.example.pennytrack.utils.DateUtils;
@@ -36,17 +40,25 @@ public final class MonthYearPicker {
         row.setOrientation(LinearLayout.HORIZONTAL);
         int pad = (int) (20 * ctx.getResources().getDisplayMetrics().density);
         row.setPadding(pad, pad, pad, 0);
+        row.setBackgroundResource(R.drawable.bg_dialog);
         row.addView(spMonth, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.3f));
         row.addView(spYear, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         final int base = firstYear;
-        new MaterialAlertDialogBuilder(ctx)
+        AlertDialog dialog = new MaterialAlertDialogBuilder(ctx)
                 .setTitle("Select month and year")
                 .setView(row)
                 .setPositiveButton("OK", (d, w) ->
                         cb.onPicked(spMonth.getSelectedItemPosition(), base + spYear.getSelectedItemPosition()))
                 .setNegativeButton("Cancel", null)
-                .show();
+                .create();
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawableResource(android.R.color.transparent);
+            int width = (int) (ctx.getResources().getDisplayMetrics().widthPixels * 0.94f);
+            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     private static Spinner makeSpinner(Context ctx, String[] items) {
