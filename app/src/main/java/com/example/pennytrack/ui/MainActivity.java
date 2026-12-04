@@ -1,6 +1,7 @@
 package com.example.pennytrack.ui;
 
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -76,7 +77,9 @@ public class MainActivity extends AppCompatActivity {
         if (v == null) return;
         int color = ContextCompat.getColor(this, selected ? R.color.accent_green : R.color.text_secondary);
         ((ImageView) v.findViewById(R.id.ivIcon)).setColorFilter(color);
-        ((TextView) v.findViewById(R.id.tvLabel)).setTextColor(color);
+        TextView label = v.findViewById(R.id.tvLabel);
+        label.setTextColor(color);
+        label.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
     }
 
     /** Used by quick actions on the Home screen. */

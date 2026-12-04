@@ -1,19 +1,20 @@
 package com.example.pennytrack.ui.dialogs;
 
 import android.content.Context;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.GridLayout;
-import android.widget.TextView;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 
 import com.example.pennytrack.R;
 import com.example.pennytrack.data.FinanceRepository;
 import com.example.pennytrack.databinding.DialogCategoryBinding;
 import com.example.pennytrack.models.Category;
+import com.example.pennytrack.utils.CategoryIcons;
 import com.example.pennytrack.utils.Constants;
 import com.example.pennytrack.utils.UiUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -37,28 +38,29 @@ public final class CategoryDialog {
         b.tvBudgetLabel.setText(expense ? "Monthly budget (optional)" : "Monthly target (optional)");
 
         final String[] selectedIcon = {Constants.ICON_CHOICES[0]};
-        final List<TextView> cells = new ArrayList<>();
+        final List<ImageView> cells = new ArrayList<>();
         float d = ctx.getResources().getDisplayMetrics().density;
-        int size = (int) (44 * d), margin = (int) (4 * d);
+        int size = (int) (44 * d), margin = (int) (4 * d), pad = (int) (10 * d);
 
         for (String icon : Constants.ICON_CHOICES) {
-            TextView tv = new TextView(ctx);
-            tv.setText(icon);
-            tv.setTextSize(22);
-            tv.setGravity(Gravity.CENTER);
+            ImageView iv = new ImageView(ctx);
+            iv.setImageResource(CategoryIcons.drawableFor(icon));
+            iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            iv.setPadding(pad, pad, pad, pad);
+            iv.setContentDescription(icon);
             GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
             lp.width = size;
             lp.height = size;
             lp.setMargins(margin, margin, margin, margin);
-            tv.setLayoutParams(lp);
-            tv.setOnClickListener(v -> {
+            iv.setLayoutParams(lp);
+            iv.setOnClickListener(v -> {
                 selectedIcon[0] = icon;
-                highlight(cells, tv);
+                highlight(ctx, cells, iv);
             });
-            cells.add(tv);
-            b.glIcons.addView(tv);
+            cells.add(iv);
+            b.glIcons.addView(iv);
         }
-        highlight(cells, cells.get(0));
+        highlight(ctx, cells, cells.get(0));
 
         final boolean[] created = {false};
         AlertDialog dialog = new MaterialAlertDialogBuilder(ctx).setView(b.getRoot()).create();
@@ -95,9 +97,12 @@ public final class CategoryDialog {
         dialog.show();
     }
 
-    private static void highlight(List<TextView> cells, TextView selected) {
-        for (TextView t : cells) {
-            t.setBackgroundResource(t == selected ? R.drawable.bg_icon_selected : R.drawable.bg_icon_circle);
+    private static void highlight(Context ctx, List<ImageView> cells, ImageView selected) {
+        for (ImageView v : cells) {
+            boolean active = v == selected;
+            v.setBackgroundResource(active ? R.drawable.bg_icon_selected : R.drawable.bg_icon_tile);
+            v.setColorFilter(ContextCompat.getColor(ctx,
+                    active ? R.color.on_accent : R.color.text_primary));
         }
     }
 

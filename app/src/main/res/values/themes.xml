@@ -13,6 +13,8 @@
         <item name="colorError">@color/accent_red</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="android:windowBackground">@color/bg</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
@@ -41,30 +43,43 @@
 
     <!-- Text styles -->
     <style name="Text.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/inter</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">24sp</item>
     </style>
 
     <style name="Text.Subtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textSize">14sp</item>
     </style>
 
     <style name="Text.Label" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/inter</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textSize">11sp</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
+    <!-- Sentence-case caption for inline labels (not section headings). -->
+    <style name="Text.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
     <style name="Text.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">14sp</item>
     </style>
 
     <!-- Buttons -->
     <style name="Widget.PennyTrack.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">@font/inter</item>
         <item name="backgroundTint">@color/accent_green</item>
         <item name="android:textColor">@color/on_accent</item>
         <item name="cornerRadius">12dp</item>
@@ -75,6 +90,7 @@
     </style>
 
     <style name="Widget.PennyTrack.Button.Secondary" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:fontFamily">@font/inter</item>
         <item name="backgroundTint">@color/card_alt</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="cornerRadius">12dp</item>
@@ -84,6 +100,7 @@
     </style>
 
     <style name="Widget.PennyTrack.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:fontFamily">@font/inter</item>
         <item name="android:textColor">@color/accent_green</item>
         <item name="android:textAllCaps">false</item>
     </style>

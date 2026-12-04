@@ -18,7 +18,7 @@
             android:textStyle="bold" />
 
         <TextView
-            style="@style/Text.Label"
+            style="@style/Text.LabelSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -35,7 +35,7 @@
             android:maxLength="30" />
 
         <TextView
-            style="@style/Text.Label"
+            style="@style/Text.LabelSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -50,7 +50,7 @@
 
         <TextView
             android:id="@+id/tvBudgetLabel"
-            style="@style/Text.Label"
+            style="@style/Text.LabelSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"

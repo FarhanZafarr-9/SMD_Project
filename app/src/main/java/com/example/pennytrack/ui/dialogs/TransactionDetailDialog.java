@@ -24,9 +24,9 @@ public final class TransactionDetailDialog {
         boolean income = Constants.TYPE_INCOME.equals(t.type);
 
         b.tvType.setText(income ? "Credit (income)" : "Debit (expense)");
-        b.tvAmount.setText(CurrencyUtils.signed(t.amount, income));
+        b.tvAmount.setText(CurrencyUtils.styledSigned(t.amount, income));
         b.tvAmount.setTextColor(ContextCompat.getColor(ctx, income ? R.color.accent_green : R.color.accent_red));
-        b.tvCategory.setText((t.categoryIcon == null ? "" : t.categoryIcon + "  ") + t.categoryName);
+        b.tvCategory.setText(t.categoryName);
         b.tvAccount.setText(t.accountName == null || t.accountName.isEmpty() ? "-" : t.accountName);
         b.tvDate.setText(DateUtils.format(t.date));
         b.tvDescription.setText(t.description == null || t.description.isEmpty() ? "-" : t.description);

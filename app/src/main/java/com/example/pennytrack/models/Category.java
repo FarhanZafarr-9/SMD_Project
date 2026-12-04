@@ -6,7 +6,7 @@ public class Category implements Serializable {
     public String id;
     public String userId;
     public String name;
-    public String icon;      // emoji
+    public String icon;      // icon key (e.g. "food") or legacy emoji
     public String type;      // INCOME or EXPENSE
     public double budget;    // budget entered at creation time (expense only)
     public long createdAt;
@@ -15,7 +15,7 @@ public class Category implements Serializable {
 
     @Override
     public String toString() {
-        // Used directly by Spinner ArrayAdapter
-        return (icon == null ? "" : icon + "  ") + name;
+        // Used directly by Spinner ArrayAdapter; icons are rendered separately.
+        return name;
     }
 }

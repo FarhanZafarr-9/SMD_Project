@@ -7,7 +7,7 @@
 
     <TextView
         android:id="@+id/tvType"
-        style="@style/Text.Label"
+        style="@style/Text.LabelSmall"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center" />
@@ -21,16 +21,16 @@
         android:textSize="30sp"
         android:textStyle="bold" />
 
-    <TextView style="@style/Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Category" />
+    <TextView style="@style/Text.LabelSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Category" />
     <TextView android:id="@+id/tvCategory" style="@style/Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
 
-    <TextView style="@style/Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Account" />
+    <TextView style="@style/Text.LabelSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Account" />
     <TextView android:id="@+id/tvAccount" style="@style/Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
 
-    <TextView style="@style/Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Date" />
+    <TextView style="@style/Text.LabelSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Date" />
     <TextView android:id="@+id/tvDate" style="@style/Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
 
-    <TextView style="@style/Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Description" />
+    <TextView style="@style/Text.LabelSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Description" />
     <TextView android:id="@+id/tvDescription" style="@style/Text.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
 
     <LinearLayout
