@@ -8,10 +8,12 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -120,14 +122,19 @@ public abstract class TransactionListFragment extends Fragment {
 
     private void showSortDialog() {
         String[] items = {"Newest first", "Oldest first", "High to low", "Low to high"};
-        new MaterialAlertDialogBuilder(requireContext())
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Sort by")
                 .setSingleChoiceItems(items, sort, (d, which) -> {
                     sort = which;
                     d.dismiss();
                     load();
                 })
-                .show();
+                .create();
+        dialog.show();
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(R.drawable.bg_dialog);
+        }
     }
 
     private void showCategoryDialog() {
@@ -135,13 +142,18 @@ public abstract class TransactionListFragment extends Fragment {
         List<String> names = new ArrayList<>();
         names.add("All categories");
         for (Category c : cats) names.add(c.toString());
-        new MaterialAlertDialogBuilder(requireContext())
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Filter by category")
                 .setItems(names.toArray(new String[0]), (d, which) -> {
                     filterCategory = which == 0 ? null : cats.get(which - 1);
                     load();
                 })
-                .show();
+                .create();
+        dialog.show();
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(R.drawable.bg_dialog);
+        }
     }
 
     private void showMonthPicker() {
