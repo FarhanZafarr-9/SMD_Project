@@ -64,7 +64,8 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
                 n.createdAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
         h.unread.setVisibility(n.read ? View.GONE : View.VISIBLE);
         h.btnRead.setVisibility(n.read ? View.GONE : View.VISIBLE);
-        h.btnDelete.setAlpha(n.read ? 0.85f : 0.6f);
+        h.btnDelete.setVisibility(n.read ? View.VISIBLE : View.GONE);
+        h.btnDelete.setAlpha(0.6f);
         h.btnRead.setOnClickListener(v -> listener.onToggleRead(n));
         h.btnDelete.setOnClickListener(v -> listener.onDelete(n));
     }
