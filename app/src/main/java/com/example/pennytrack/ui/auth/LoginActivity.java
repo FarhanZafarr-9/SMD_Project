@@ -55,7 +55,16 @@ public class LoginActivity extends AppCompatActivity {
         auth.signInWithEmailAndPassword(email, pass).addOnCompleteListener(task -> {
             if (!task.isSuccessful()) {
                 setLoading(false);
-                String msg = task.getException() != null ? task.getException().getMessage() : "Login failed";
+                Exception e = task.getException();
+                String msg = "Incorrect email or password. Please try again.";
+                if (e != null) {
+                    String err = e.getMessage() != null ? e.getMessage().toLowerCase() : "";
+                    if (err.contains("network") || err.contains("connection")) {
+                        msg = "Network error. Please check your internet connection.";
+                    } else if (err.contains("too many requests")) {
+                        msg = "Too many failed attempts. Please try again later.";
+                    }
+                }
                 Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
                 return;
             }
@@ -73,8 +82,9 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setLoading(boolean loading) {
-        b.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
         b.btnLogin.setEnabled(!loading);
+        b.btnLogin.setText(loading ? "" : "Log in");
+        b.btnProgress.setVisibility(loading ? View.VISIBLE : View.GONE);
     }
 
     private void goMain() {
