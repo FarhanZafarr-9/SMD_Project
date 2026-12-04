@@ -1,142 +1,70 @@
 # PennyTrack
 
-An Android expense tracker written in Java. Income and expenses are stored locally in SQLite,
-so the app works offline, and mirrored to Firebase Realtime Database so the same data appears
-on any device the user signs in from.
+PennyTrack is an Android app for tracking income, expenses, and monthly budgets. It brings
+daily transactions, category spending, and financial summaries together in one place. Data is
+stored locally and synced to Firebase for signed-in users.
 
-- Package: `com.example.pennytrack`
-- Min SDK 24, target SDK 34
-- Java 17, ViewBinding, Material Components
-- Firebase Auth (email/password) + Realtime Database
-- MPAndroidChart for the reports screen
+## Team
+
+| Member | Roll number |
+|---|---|
+| Farhan Zafarr-9 | 23L-2589 |
+| Teammate | 23P-0649 |
 
 ## Features
 
-**Accounts**
-Sign up, sign in and password reset through Firebase Auth. Every record is scoped to the
-signed-in user's `uid`, so multiple accounts can share one installation. The first sign-in
-creates a local profile and seeds a set of default categories.
+- Create an account, sign in, and reset a password.
+- Record, edit, search, filter, and sort income and expenses.
+- Organize transactions with custom categories and icons.
+- Set monthly category budgets and track spending against them.
+- Get in-app budget and spending notifications.
+- Review income, expenses, savings, and category reports.
+- Keep data available offline with local storage and sync it through Firebase.
 
-**Transactions**
-Add, edit and delete income and expense entries with an amount, category, optional
-description, account and date. The Income and Expenses tabs share one list screen with
-search, filters (category, month, specific day) and sorting (newest, oldest, highest,
-lowest). Rows are grouped under date headers with a daily total.
+## Screenshots
 
-**Categories**
-Categories are user-defined, carry an emoji icon and belong to either income or expense.
-Names are unique per user and type, case-insensitively. Twenty icons are offered in the
-category dialog.
+<p>
+  <img src="screenshots/01-sign-in.jpg" width="180" alt="PennyTrack sign-in screen">
+  <img src="screenshots/02-create-account.jpg" width="180" alt="Create account screen">
+  <img src="screenshots/03-expenses.jpg" width="180" alt="Expenses screen">
+</p>
+<p>
+  <img src="screenshots/04-add-expense.jpg" width="180" alt="Add expense form">
+  <img src="screenshots/05-transaction-details.jpg" width="180" alt="Transaction details">
+  <img src="screenshots/06-edit-income.jpg" width="180" alt="Edit income form">
+</p>
+<p>
+  <img src="screenshots/07-budgets.jpg" width="180" alt="Budgets screen">
+  <img src="screenshots/08-edit-budget.jpg" width="180" alt="Edit budget form">
+  <img src="screenshots/09-reports.jpg" width="180" alt="Reports screen">
+</p>
 
-**Budgets**
-One budget per category per month. The Budgets tab shows spending against each limit for the
-selected month and lets you edit or remove limits. Attempting to create a second budget for
-the same category and month is rejected.
+## Built with
 
-**Notifications**
-An in-app inbox with unread badge. `NotificationEngine` generates entries when:
-
-| Rule | Trigger |
-|---|---|
-| Budget warning | Category spending reaches 80% of its monthly budget |
-| Budget exceeded | Category spending passes 100% of its monthly budget |
-| Budget reminder | No budgets are set for the current month |
-| Spending insight | A category is up 30% or more versus the previous month |
-
-Each notification carries a deterministic key, so regenerating the engine does not produce
-duplicates.
-
-**Reports**
-Month-by-month view with income vs expense bars, a category breakdown donut with legend,
-a daily spending trend line and a budget comparison chart, all from MPAndroidChart.
-
-**Cloud sync**
-Every write goes to SQLite first and is then pushed to
-`users/{uid}/{profile|categories|transactions|budgets|notifications}`. Signing in pulls the
-cloud copy down before the dashboard loads. Firebase persistence is enabled in
-`PennyTrackApp`, so reads fall back to the local cache when the device is offline.
-
-## Project structure
-
-```
-app/src/main/java/com/example/pennytrack/
-├── PennyTrackApp.java          Application class, enables Firebase disk persistence
-├── data/
-│   └── FinanceRepository.java  Single entry point for reads/writes + default category seeding
-├── database/
-│   └── DatabaseHelper.java     SQLiteOpenHelper: schema, CRUD, aggregate queries
-├── models/                     Transaction, Category, Budget, UserProfile, AppNotification, ...
-├── sync/
-│   └── CloudSync.java          Per-entity push helpers, pushAll(), pullAll()
-├── ui/
-│   ├── MainActivity.java       Tab shell (Home, Income, Expenses, Budgets, Reports)
-│   ├── MainPagerAdapter.java
-│   ├── auth/                   Login, Register, Forgot password
-│   ├── home/                   Dashboard
-│   ├── common/                 Shared transaction list used by Income and Expenses
-│   ├── debit/ credit/          Thin subclasses of the shared list
-│   ├── budget/                 Budget screen
-│   ├── reports/                Charts
-│   ├── notifications/          Inbox screen
-│   ├── dialogs/                Transaction form/detail, budget form/warning, category, month picker
-│   └── adapters/               RecyclerView adapters and notification list
-└── utils/                      Constants, currency/date formatting, NotificationEngine, DataEvents
-```
+- Java 17 and Android SDK (min SDK 24, target SDK 34)
+- AndroidX, ViewBinding, and Material Components
+- SQLite for local data
+- Firebase Authentication and Realtime Database for accounts and sync
+- MPAndroidChart for reports
 
 ## Getting started
 
-1. Clone the repository and open it in Android Studio (Ladybug or newer) with JDK 17.
-2. Create a Firebase project, add an Android app with the application ID
-   `com.example.pennytrack`, and download `google-services.json` into the `app/` folder.
-   The build fails without this file.
-3. Enable **Email/Password** under Authentication → Sign-in method.
-4. Create a Realtime Database and restrict it to the signed-in user:
+1. Open the project in Android Studio with JDK 17.
+2. Create a Firebase project and register an Android app with application ID
+   `com.example.pennytrack`.
+3. Enable Email/Password sign-in and Realtime Database in Firebase.
+4. Download the Firebase Android configuration file and place it at
+   `app/google-services.json`.
+5. Sync Gradle, then run the `app` configuration on an emulator or Android device.
 
-```json
-{
-  "rules": {
-    "users": {
-      "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
-      }
-    }
-  }
-}
+## Project layout
+
+```text
+app/src/main/java/com/example/pennytrack/
+├── data/          Repository and data access
+├── database/      Local SQLite database
+├── models/        App data models
+├── sync/          Firebase synchronization
+├── ui/            Screens, dialogs, and adapters
+└── utils/         Shared formatting and app utilities
 ```
-
-5. Build from Android Studio, or from the command line:
-
-```
-gradlew assembleDebug
-```
-
-The repository does not include `gradle/wrapper/gradle-wrapper.jar`. Android Studio
-regenerates it on first import, or run `gradle wrapper` with a local Gradle 8.x install.
-
-## Data model
-
-Local tables, all keyed by a random UUID and scoped to `user_id`:
-
-| Table | Key columns |
-|---|---|
-| `users` | `uid`, name, email, gender, age, `account_name` |
-| `categories` | name, icon, type, budget; unique on (`user_id`, `type`, `name`) |
-| `transactions` | type, amount, description, category, account, date, created_at |
-| `budgets` | category, amount, month, year; unique on (`user_id`, `category_id`, `month`, `year`) |
-| `notifications` | title, message, type, key, is_read; unique on (`user_id`, `notif_key`) |
-
-Indexes on (`user_id`, `type`, `date`) and the two uniqueness constraints keep the list and
-aggregate queries cheap.
-
-## Notes and limitations
-
-- Amounts are formatted as `Rs.` and parsed with `Locale.US`. Currency is not configurable yet.
-- Dates and months use the device locale and time zone; months are stored as 0-based ints.
-- `onUpgrade` drops and recreates every table. That is safe at `DB_VERSION = 1` but must be
-  replaced with real migrations before the schema changes.
-- `pullAll` replaces the local copy of the user's data with the cloud copy. Edits made
-  offline on a device that has not pushed yet can be lost.
-- Cloud writes are fire-and-forget; failures are not surfaced to the user.
-- The local SQLite database is unencrypted.
-- No unit or instrumentation tests are included.
