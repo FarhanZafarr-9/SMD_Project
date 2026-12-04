@@ -40,14 +40,15 @@ import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.formatter.ValueFormatter;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class ReportsFragment extends Fragment {
 
     private static final int[] PALETTE = {
-            Color.parseColor("#A8E6B8"), Color.parseColor("#F4A29B"), Color.parseColor("#F2C46B"),
-            Color.parseColor("#8AB4F8"), Color.parseColor("#C3A6F2"), Color.parseColor("#7FD4D0"),
-            Color.parseColor("#F2A97B"), Color.parseColor("#6B6B72")};
+            Color.parseColor("#A8E6B8"), Color.parseColor("#C6E8CF"), Color.parseColor("#8FD6A5"),
+            Color.parseColor("#6B6B72"), Color.parseColor("#F4A29B"), Color.parseColor("#D98C85"),
+            Color.parseColor("#F2C46B"), Color.parseColor("#9A9AA2")};
 
     private FragmentReportsBinding b;
     private FinanceRepository repo;
@@ -76,6 +77,8 @@ public class ReportsFragment extends Fragment {
         styleAxisChart(b.chartIncomeExpense);
         styleAxisChart(b.chartLine);
         styleAxisChart(b.chartBudget);
+        b.chartLine.getAxisLeft().enableGridDashedLine(8f, 6f, 0f);
+        b.chartLine.getXAxis().setDrawAxisLine(false);
 
         b.btnPrev.setOnClickListener(v -> shift(-1));
         b.btnNext.setOnClickListener(v -> shift(1));
@@ -132,24 +135,29 @@ public class ReportsFragment extends Fragment {
         DatabaseHelper db = repo.db();
 
         b.tvMonth.setText(DateUtils.monthLabel(month, year));
+        b.tvIECaption.setText(DateUtils.monthLabel(month, year));
 
         double income = db.sumForMonth(uid, Constants.TYPE_INCOME, month, year);
         double expense = db.sumForMonth(uid, Constants.TYPE_EXPENSE, month, year);
         double net = income - expense;
 
-        b.tvIncome.setText(CurrencyUtils.format(income));
-        b.tvExpenses.setText(CurrencyUtils.format(expense));
-        b.tvNet.setText((net < 0 ? "-" : "") + CurrencyUtils.format(Math.abs(net)));
+        b.tvIncome.setText(CurrencyUtils.styled(income));
+        b.tvExpenses.setText(CurrencyUtils.styled(expense));
+        b.tvNet.setText(net < 0
+                ? CurrencyUtils.styledSigned(Math.abs(net), false)
+                : CurrencyUtils.styled(net));
 
         if (income > 0) {
             long pct = Math.round(net / income * 100);
             b.tvSavedBadge.setVisibility(View.VISIBLE);
             if (net >= 0) {
                 b.tvSavedBadge.setText(pct + "% saved");
-                b.tvSavedBadge.setTextColor(cGreen);
+                b.tvSavedBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_success));
+                b.tvSavedBadge.setBackgroundResource(R.drawable.bg_badge_success);
             } else {
                 b.tvSavedBadge.setText("Overspent");
                 b.tvSavedBadge.setTextColor(cRed);
+                b.tvSavedBadge.setBackgroundResource(R.drawable.bg_badge_danger);
             }
         } else {
             b.tvSavedBadge.setVisibility(View.GONE);
@@ -174,21 +182,32 @@ public class ReportsFragment extends Fragment {
 
         BarDataSet set = new BarDataSet(entries, "");
         set.setColors(cGreen, cRed);
-        set.setValueTextColor(cText);
+        set.setValueTextColors(Arrays.asList(cGreen, cRed));
         set.setValueTextSize(11f);
         set.setValueFormatter(new ValueFormatter() {
             @Override
             public String getBarLabel(BarEntry e) {
-                return "Rs. " + CurrencyUtils.compact(e.getY());
+                return CurrencyUtils.compact(e.getY());
             }
         });
         BarData data = new BarData(set);
         data.setBarWidth(0.45f);
 
+        b.chartIncomeExpense.getAxisLeft().setEnabled(false);
+        b.chartIncomeExpense.getAxisRight().setEnabled(false);
+        b.chartIncomeExpense.getXAxis().setDrawAxisLine(false);
+        b.chartIncomeExpense.getXAxis().setDrawGridLines(false);
+        b.chartIncomeExpense.setDrawGridBackground(false);
+        b.chartIncomeExpense.setDrawValueAboveBar(true);
         b.chartIncomeExpense.getXAxis().setValueFormatter(new IndexAxisValueFormatter(new String[]{"Income", "Expenses"}));
         b.chartIncomeExpense.getXAxis().setLabelCount(2);
+        b.chartIncomeExpense.setRenderer(new RoundedBarChartRenderer(
+                b.chartIncomeExpense, b.chartIncomeExpense.getAnimator(),
+                b.chartIncomeExpense.getViewPortHandler()));
         b.chartIncomeExpense.setData(data);
         b.chartIncomeExpense.setFitBars(true);
+        b.chartIncomeExpense.setExtraBottomOffset(8f);
+        b.chartIncomeExpense.setExtraTopOffset(12f);
         b.chartIncomeExpense.animateY(500);
         b.chartIncomeExpense.invalidate();
     }
@@ -279,6 +298,8 @@ public class ReportsFragment extends Fragment {
 
         b.chartLine.getXAxis().setValueFormatter(new IndexAxisValueFormatter(labels));
         b.chartLine.getXAxis().setLabelCount(6);
+        b.chartLine.setExtraRightOffset(16f);
+        b.chartLine.setExtraTopOffset(12f);
         b.chartLine.setData(new LineData(set));
         b.chartLine.animateX(500);
         b.chartLine.invalidate();
