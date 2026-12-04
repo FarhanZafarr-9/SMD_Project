@@ -10,8 +10,10 @@ import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import android.view.Window;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.pennytrack.R;
@@ -154,7 +156,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void confirmLogout() {
-        new MaterialAlertDialogBuilder(requireContext())
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Log out")
                 .setMessage("Your data is saved in the cloud and will be back when you log in.")
                 .setPositiveButton("Log out", (d, w) -> {
@@ -167,7 +169,12 @@ public class HomeFragment extends Fragment {
                     requireActivity().finish();
                 })
                 .setNegativeButton("Cancel", null)
-                .show();
+                .create();
+        dialog.show();
+        Window w = dialog.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawableResource(R.drawable.bg_dialog);
+        }
     }
 
     @Override
