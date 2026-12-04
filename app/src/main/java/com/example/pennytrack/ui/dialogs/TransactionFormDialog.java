@@ -2,14 +2,15 @@ package com.example.pennytrack.ui.dialogs;
 
 import android.app.DatePickerDialog;
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.ContextCompat;
 
 import com.example.pennytrack.R;
 import com.example.pennytrack.data.FinanceRepository;
@@ -17,6 +18,7 @@ import com.example.pennytrack.databinding.DialogTransactionBinding;
 import com.example.pennytrack.models.Budget;
 import com.example.pennytrack.models.Category;
 import com.example.pennytrack.models.Transaction;
+import com.example.pennytrack.ui.adapters.CategorySpinnerAdapter;
 import com.example.pennytrack.utils.Constants;
 import com.example.pennytrack.utils.CurrencyUtils;
 import com.example.pennytrack.utils.DateUtils;
@@ -39,7 +41,8 @@ public final class TransactionFormDialog {
     private DialogTransactionBinding b;
     private AlertDialog dialog;
     private List<Category> categories = new ArrayList<>();
-    private int lastPos = 0;
+    private CategorySpinnerAdapter categoryAdapter;
+    private int lastPos = CategorySpinnerAdapter.SELECT_POS;
     private long dateMillis;
 
     public static void show(Context ctx, String type, Transaction editing) {
@@ -75,8 +78,7 @@ public final class TransactionFormDialog {
         b.spCategory.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
-                if (pos == categories.size() + 1) {
-                    // "+ Create new category"
+                if (pos == CategorySpinnerAdapter.CREATE_POS) {
                     b.spCategory.setSelection(lastPos);
                     CategoryDialog.show(ctx, type, created -> {
                         if (created != null) loadCategories(created.id);
@@ -84,6 +86,7 @@ public final class TransactionFormDialog {
                     return;
                 }
                 lastPos = pos;
+                categoryAdapter.setSelectedPosition(pos);
                 b.tvCategoryError.setVisibility(View.GONE);
                 updateBudgetCard();
             }
@@ -93,37 +96,41 @@ public final class TransactionFormDialog {
         });
 
         b.tvDate.setOnClickListener(v -> pickDate());
+        b.btnClose.setOnClickListener(v -> dialog.dismiss());
         b.btnCancel.setOnClickListener(v -> dialog.dismiss());
         b.btnSave.setOnClickListener(v -> save());
 
         dialog = new MaterialAlertDialogBuilder(ctx).setView(b.getRoot()).create();
         dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawableResource(android.R.color.transparent);
+            int width = (int) (ctx.getResources().getDisplayMetrics().widthPixels * 0.94f);
+            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     // ------------------------------------------------------------ categories
     private void loadCategories(String selectId) {
         categories = repo.categories(type);
-        List<String> labels = new ArrayList<>();
-        labels.add("Select category");
-        int select = 0;
+        int select = CategorySpinnerAdapter.SELECT_POS;
         for (int i = 0; i < categories.size(); i++) {
-            labels.add(categories.get(i).toString());
-            if (selectId != null && selectId.equals(categories.get(i).id)) select = i + 1;
+            if (selectId != null && selectId.equals(categories.get(i).id)) {
+                select = CategorySpinnerAdapter.categoryPosition(i);
+            }
         }
-        labels.add("＋  Create new category");
 
-        ArrayAdapter<String> ad = new ArrayAdapter<>(ctx, R.layout.item_spinner, labels);
-        ad.setDropDownViewResource(R.layout.item_spinner_dropdown);
-        b.spCategory.setAdapter(ad);
+        categoryAdapter = new CategorySpinnerAdapter(ctx, categories, expense, select);
+        b.spCategory.setAdapter(categoryAdapter);
         lastPos = select;
-        b.spCategory.setSelection(select);
+        b.spCategory.setSelection(select, false);
         updateBudgetCard();
     }
 
     private Category selectedCategory() {
         int pos = b.spCategory.getSelectedItemPosition();
-        if (pos <= 0 || pos > categories.size()) return null;
-        return categories.get(pos - 1);
+        if (pos < CategorySpinnerAdapter.SELECT_POS + 1) return null;
+        return categoryAdapter.getItem(pos);
     }
 
     // ------------------------------------------------------------ date
@@ -175,14 +182,14 @@ public final class TransactionFormDialog {
         double pct = bud.amount > 0 ? spent / bud.amount * 100 : 0;
         double remaining = bud.amount - spent;
         b.progressBudget.setVisibility(View.VISIBLE);
-        b.tvBudgetValue.setText(CurrencyUtils.format(spent) + " / " + CurrencyUtils.format(bud.amount));
+        b.tvBudgetValue.setText(TextUtils.concat(CurrencyUtils.styled(spent),
+                " / ", CurrencyUtils.styled(bud.amount)));
         UiUtils.bindProgress(b.progressBudget, pct);
         b.tvBudgetUtil.setText(Math.round(pct) + "% utilized");
         b.tvBudgetRemaining.setText(remaining >= 0
-                ? CurrencyUtils.format(remaining) + " left"
-                : CurrencyUtils.format(-remaining) + " over");
-        b.tvBudgetRemaining.setTextColor(ContextCompat.getColor(ctx,
-                remaining >= 0 ? R.color.accent_green : R.color.accent_red));
+                ? TextUtils.concat(CurrencyUtils.styled(remaining), " left")
+                : TextUtils.concat(CurrencyUtils.styledSigned(-remaining, false), " over"));
+        b.tvBudgetRemaining.setTextColor(UiUtils.colorForPercent(ctx, pct));
     }
 
     // ------------------------------------------------------------ save
