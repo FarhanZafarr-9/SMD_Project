@@ -26,17 +26,20 @@ stored locally and synced to Firebase for signed-in users.
 <p>
   <img src="screenshots/01-sign-in.jpg" width="180" alt="PennyTrack sign-in screen">
   <img src="screenshots/02-create-account.jpg" width="180" alt="Create account screen">
-  <img src="screenshots/03-expenses.jpg" width="180" alt="Expenses screen">
+  <img src="screenshots/03-home-dashboard.jpg" width="180" alt="Home dashboard">
 </p>
 <p>
-  <img src="screenshots/04-add-expense.jpg" width="180" alt="Add expense form">
-  <img src="screenshots/05-transaction-details.jpg" width="180" alt="Transaction details">
-  <img src="screenshots/06-edit-income.jpg" width="180" alt="Edit income form">
+  <img src="screenshots/04-expenses.jpg" width="180" alt="Expenses screen">
+  <img src="screenshots/05-add-expense.jpg" width="180" alt="Add expense form">
+  <img src="screenshots/06-transaction-details.jpg" width="180" alt="Transaction details">
 </p>
 <p>
-  <img src="screenshots/07-budgets.jpg" width="180" alt="Budgets screen">
-  <img src="screenshots/08-edit-budget.jpg" width="180" alt="Edit budget form">
-  <img src="screenshots/09-reports.jpg" width="180" alt="Reports screen">
+  <img src="screenshots/07-edit-income.jpg" width="180" alt="Edit income form">
+  <img src="screenshots/08-budgets.jpg" width="180" alt="Budgets screen">
+  <img src="screenshots/09-edit-budget.jpg" width="180" alt="Edit budget form">
+</p>
+<p>
+  <img src="screenshots/10-reports.jpg" width="180" alt="Reports screen">
 </p>
 
 ## Built with
