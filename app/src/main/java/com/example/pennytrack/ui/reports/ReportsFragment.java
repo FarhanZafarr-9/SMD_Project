@@ -340,6 +340,9 @@ public class ReportsFragment extends Fragment {
 
         XAxis x = b.chartBudget.getXAxis();
         b.chartBudget.fitScreen();
+        b.chartBudget.setRenderer(new RoundedBarChartRenderer(
+                b.chartBudget, b.chartBudget.getAnimator(),
+                b.chartBudget.getViewPortHandler()));
         b.chartBudget.setData(data);
         x.setValueFormatter(new IndexAxisValueFormatter(labels));
         x.setCenterAxisLabels(true);
