@@ -95,6 +95,9 @@ public abstract class TransactionListFragment extends Fragment {
 
         b.btnSort.setOnClickListener(v -> showSortDialog());
         b.chipAll.setOnClickListener(v -> clearFilters());
+        b.containerCategory.setOnClickListener(v -> showCategoryDialog());
+        b.containerMonth.setOnClickListener(v -> showMonthPicker());
+        b.containerDate.setOnClickListener(v -> showDatePicker());
         b.chipCategory.setOnClickListener(v -> showCategoryDialog());
         b.chipMonth.setOnClickListener(v -> showMonthPicker());
         b.chipDate.setOnClickListener(v -> showDatePicker());
@@ -163,21 +166,27 @@ public abstract class TransactionListFragment extends Fragment {
         }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
     }
 
-    private void styleChip(TextView tv, boolean active, String text) {
+    private void styleChip(View container, TextView tv, boolean active, String text) {
         tv.setText(text);
-        tv.setBackgroundResource(active ? R.drawable.bg_chip_selected : R.drawable.bg_chip);
+        int bg = active ? R.drawable.bg_chip_selected : R.drawable.bg_chip;
+        if (container != null) {
+            container.setBackgroundResource(bg);
+            tv.setBackgroundResource(android.R.color.transparent);
+        } else {
+            tv.setBackgroundResource(bg);
+        }
         tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
     }
 
     private void updateChips() {
         boolean none = filterCategory == null && filterMonth == null && filterDay == null
                 && query.trim().isEmpty() && sort == TransactionFilter.SORT_DATE_DESC;
-        styleChip(b.chipAll, none, "All");
-        styleChip(b.chipCategory, filterCategory != null,
+        styleChip(null, b.chipAll, none, "All");
+        styleChip(b.containerCategory, b.chipCategory, filterCategory != null,
                 filterCategory != null ? filterCategory.name : "Category");
-        styleChip(b.chipMonth, filterMonth != null,
+        styleChip(b.containerMonth, b.chipMonth, filterMonth != null,
                 filterMonth != null ? DateUtils.monthShort(filterMonth[0]) + " " + filterMonth[1] : "Month");
-        styleChip(b.chipDate, filterDay != null,
+        styleChip(b.containerDate, b.chipDate, filterDay != null,
                 filterDay != null ? DateUtils.format(filterDay) : "Date");
     }
 
