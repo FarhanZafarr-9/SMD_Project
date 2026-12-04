@@ -23,24 +23,26 @@ stored locally and synced to Firebase for signed-in users.
 
 ## Screenshots
 
-<p>
-  <img src="screenshots/01-sign-in.jpg" width="180" alt="PennyTrack sign-in screen">
-  <img src="screenshots/02-create-account.jpg" width="180" alt="Create account screen">
-  <img src="screenshots/03-home-dashboard.jpg" width="180" alt="Home dashboard">
-</p>
-<p>
-  <img src="screenshots/04-expenses.jpg" width="180" alt="Expenses screen">
-  <img src="screenshots/05-add-expense.jpg" width="180" alt="Add expense form">
-  <img src="screenshots/06-transaction-details.jpg" width="180" alt="Transaction details">
-</p>
-<p>
-  <img src="screenshots/07-edit-income.jpg" width="180" alt="Edit income form">
-  <img src="screenshots/08-budgets.jpg" width="180" alt="Budgets screen">
-  <img src="screenshots/09-edit-budget.jpg" width="180" alt="Edit budget form">
-</p>
-<p>
-  <img src="screenshots/10-reports.jpg" width="180" alt="Reports screen">
-</p>
+1. **Sign in**<br>
+   <img src="screenshots/01-sign-in.jpg" width="180" alt="PennyTrack sign-in screen">
+2. **Create account**<br>
+   <img src="screenshots/02-create-account.jpg" width="180" alt="Create account screen">
+3. **Home dashboard**<br>
+   <img src="screenshots/03-home-dashboard.jpg" width="180" alt="Home dashboard">
+4. **Expenses**<br>
+   <img src="screenshots/04-expenses.jpg" width="180" alt="Expenses screen">
+5. **Add expense**<br>
+   <img src="screenshots/05-add-expense.jpg" width="180" alt="Add expense form">
+6. **Transaction details**<br>
+   <img src="screenshots/06-transaction-details.jpg" width="180" alt="Transaction details">
+7. **Edit income**<br>
+   <img src="screenshots/07-edit-income.jpg" width="180" alt="Edit income form">
+8. **Budgets**<br>
+   <img src="screenshots/08-budgets.jpg" width="180" alt="Budgets screen">
+9. **Edit budget**<br>
+   <img src="screenshots/09-edit-budget.jpg" width="180" alt="Edit budget form">
+10. **Reports**<br>
+    <img src="screenshots/10-reports.jpg" width="180" alt="Reports screen">
 
 ## Built with
 
