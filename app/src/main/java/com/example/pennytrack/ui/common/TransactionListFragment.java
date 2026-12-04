@@ -3,6 +3,7 @@ package com.example.pennytrack.ui.common;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -71,7 +72,8 @@ public abstract class TransactionListFragment extends Fragment {
         b.tvSummaryAmount.setTextColor(ContextCompat.getColor(requireContext(),
                 expense ? R.color.accent_red : R.color.accent_green));
         b.groupBudget.setVisibility(expense ? View.VISIBLE : View.GONE);
-        b.btnAdd.setText(expense ? "＋  Add expense" : "＋  Add income");
+        b.tvTarget.setVisibility(expense ? View.VISIBLE : View.GONE);
+        b.btnAdd.setText(expense ? "Add expense" : "Add income");
         b.etSearch.setHint(expense ? "Search expenses..." : "Search income...");
         b.tvEmpty.setText(expense ? "No expenses found." : "No income found.");
 
@@ -164,8 +166,7 @@ public abstract class TransactionListFragment extends Fragment {
     private void styleChip(TextView tv, boolean active, String text) {
         tv.setText(text);
         tv.setBackgroundResource(active ? R.drawable.bg_chip_selected : R.drawable.bg_chip);
-        tv.setTextColor(ContextCompat.getColor(requireContext(),
-                active ? R.color.on_accent : R.color.text_primary));
+        tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
     }
 
     private void updateChips() {
@@ -173,11 +174,11 @@ public abstract class TransactionListFragment extends Fragment {
                 && query.trim().isEmpty() && sort == TransactionFilter.SORT_DATE_DESC;
         styleChip(b.chipAll, none, "All");
         styleChip(b.chipCategory, filterCategory != null,
-                filterCategory != null ? filterCategory.name : "Category ▾");
+                filterCategory != null ? filterCategory.name : "Category");
         styleChip(b.chipMonth, filterMonth != null,
-                filterMonth != null ? DateUtils.monthShort(filterMonth[0]) + " " + filterMonth[1] : "Month ▾");
+                filterMonth != null ? DateUtils.monthShort(filterMonth[0]) + " " + filterMonth[1] : "Month");
         styleChip(b.chipDate, filterDay != null,
-                filterDay != null ? DateUtils.format(filterDay) : "Date ▾");
+                filterDay != null ? DateUtils.format(filterDay) : "Date");
     }
 
     // ------------------------------------------------------------ data
@@ -205,8 +206,8 @@ public abstract class TransactionListFragment extends Fragment {
 
         double total = 0;
         for (Transaction t : list) total += t.amount;
-        b.tvFilteredTotal.setText("Filtered total: " + CurrencyUtils.format(total)
-                + "  •  " + list.size() + (list.size() == 1 ? " transaction" : " transactions"));
+        b.tvFilteredTotal.setText(TextUtils.concat("Filtered total: ", CurrencyUtils.styled(total),
+                "  •  " + list.size() + (list.size() == 1 ? " transaction" : " transactions")));
         b.rvTransactions.setVisibility(list.isEmpty() ? View.GONE : View.VISIBLE);
         b.tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
 
@@ -217,19 +218,20 @@ public abstract class TransactionListFragment extends Fragment {
     private void bindSummary(DatabaseHelper db, String uid) {
         int m = DateUtils.currentMonth(), y = DateUtils.currentYear();
         double monthTotal = db.sumForMonth(uid, getType(), m, y);
-        b.tvSummaryAmount.setText(CurrencyUtils.format(monthTotal));
+        b.tvSummaryAmount.setText(CurrencyUtils.styled(monthTotal));
         if (!expense) return;
 
         double budget = db.sumBudgets(uid, m, y);
         double remaining = budget - monthTotal;
         double pct = budget > 0 ? monthTotal / budget * 100 : 0;
-        b.tvBudgetVal.setText(budget > 0 ? CurrencyUtils.format(budget) : "Not set");
+        b.tvBudgetVal.setText(budget > 0 ? CurrencyUtils.styled(budget) : "Not set");
         if (budget > 0) {
             long left = Math.round(Math.max(0, 100 - pct));
             b.tvRemainingLabel.setText("Remaining (" + left + "% left)");
-            b.tvRemainingVal.setText((remaining < 0 ? "-" : "") + CurrencyUtils.format(Math.abs(remaining)));
-            b.tvRemainingVal.setTextColor(ContextCompat.getColor(requireContext(),
-                    remaining < 0 ? R.color.accent_red : R.color.accent_green));
+            b.tvRemainingVal.setText(remaining < 0
+                    ? CurrencyUtils.styledSigned(Math.abs(remaining), false)
+                    : CurrencyUtils.styled(remaining));
+            b.tvRemainingVal.setTextColor(UiUtils.colorForPercent(requireContext(), pct));
             b.tvUtil.setText(Math.round(pct) + "% utilized");
         } else {
             b.tvRemainingLabel.setText("Remaining");

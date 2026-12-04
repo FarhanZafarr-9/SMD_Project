@@ -3,6 +3,7 @@ package com.example.pennytrack.ui.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.pennytrack.R;
 import com.example.pennytrack.models.Transaction;
+import com.example.pennytrack.utils.CategoryIcons;
 import com.example.pennytrack.utils.Constants;
 import com.example.pennytrack.utils.CurrencyUtils;
 import com.example.pennytrack.utils.DateUtils;
@@ -88,16 +90,42 @@ public class TransactionAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             Header h = (Header) o;
             HeaderHolder hh = (HeaderHolder) holder;
             hh.label.setText(h.label);
-            hh.total.setText(CurrencyUtils.signed(h.total, h.income));
+            hh.total.setText(CurrencyUtils.styledSigned(h.total, h.income));
         } else {
             Transaction t = (Transaction) o;
             RowHolder r = (RowHolder) holder;
             boolean income = Constants.TYPE_INCOME.equals(t.type);
-            String title = (t.description == null || t.description.trim().isEmpty()) ? t.categoryName : t.description;
-            r.icon.setText(t.categoryIcon == null || t.categoryIcon.isEmpty() ? "💰" : t.categoryIcon);
+            boolean hasDescription = t.description != null && !t.description.trim().isEmpty();
+            String title = hasDescription ? t.description : t.categoryName;
+
+            boolean first = position == 0 || items.get(position - 1) instanceof Header;
+            boolean last = position == items.size() - 1 || items.get(position + 1) instanceof Header;
+            r.itemView.setBackgroundResource(first && last ? R.drawable.bg_tx_single
+                    : first ? R.drawable.bg_tx_top
+                    : last ? R.drawable.bg_tx_bottom
+                    : R.drawable.bg_tx_middle);
+            r.divider.setVisibility(last ? View.GONE : View.VISIBLE);
+
+            String sub;
+            if (showHeaders) {
+                if (hasDescription) {
+                    sub = t.categoryName;
+                    if (t.accountName != null && !t.accountName.trim().isEmpty()) {
+                        sub += " • " + t.accountName;
+                    }
+                } else {
+                    sub = t.accountName != null && !t.accountName.trim().isEmpty()
+                            ? t.accountName : t.categoryName;
+                }
+            } else {
+                sub = t.categoryName + " • " + DateUtils.format(t.date);
+            }
+
+            r.icon.setImageResource(CategoryIcons.drawableFor(t.categoryIcon, t.categoryName));
+            r.icon.setColorFilter(ContextCompat.getColor(r.itemView.getContext(), R.color.text_primary));
             r.title.setText(title);
-            r.sub.setText(t.categoryName + " • " + DateUtils.format(t.date));
-            r.amount.setText(CurrencyUtils.signed(t.amount, income));
+            r.sub.setText(sub);
+            r.amount.setText(CurrencyUtils.styledSigned(t.amount, income));
             r.amount.setTextColor(ContextCompat.getColor(r.itemView.getContext(),
                     income ? R.color.accent_green : R.color.accent_red));
             r.itemView.setOnClickListener(v -> listener.onClick(t));
@@ -119,13 +147,16 @@ public class TransactionAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     }
 
     static class RowHolder extends RecyclerView.ViewHolder {
-        final TextView icon, title, sub, amount;
+        final ImageView icon;
+        final TextView title, sub, amount;
+        final View divider;
         RowHolder(View v) {
             super(v);
-            icon = v.findViewById(R.id.tvIcon);
+            icon = v.findViewById(R.id.ivIcon);
             title = v.findViewById(R.id.tvTitle);
             sub = v.findViewById(R.id.tvSub);
             amount = v.findViewById(R.id.tvAmount);
+            divider = v.findViewById(R.id.divider);
         }
     }
 }
