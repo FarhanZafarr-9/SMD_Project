@@ -2,9 +2,11 @@ package com.example.pennytrack.ui.home;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -64,7 +66,7 @@ public class HomeFragment extends Fragment {
 
         b.btnBell.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), NotificationsActivity.class)));
-        b.btnLogout.setOnClickListener(v -> confirmLogout());
+        b.btnProfile.setOnClickListener(this::showProfileMenu);
 
         DataEvents.get().observe(getViewLifecycleOwner(), x -> refresh());
     }
@@ -88,28 +90,38 @@ public class HomeFragment extends Fragment {
 
         // Balance = Total Income - Total Expenses
         double balance = db.sumAll(uid, Constants.TYPE_INCOME) - db.sumAll(uid, Constants.TYPE_EXPENSE);
-        b.tvBalance.setText((balance < 0 ? "-" : "") + CurrencyUtils.format(Math.abs(balance)));
+        b.tvBalance.setText(balance < 0
+                ? CurrencyUtils.styledSigned(Math.abs(balance), false)
+                : CurrencyUtils.styled(balance));
 
         double monthIncome = db.sumForMonth(uid, Constants.TYPE_INCOME, m, y);
         double monthExpense = db.sumForMonth(uid, Constants.TYPE_EXPENSE, m, y);
         double net = monthIncome - monthExpense;
-        b.tvMonthNet.setText((net >= 0 ? "▲ +" : "▼ -") + CurrencyUtils.format(Math.abs(net)) + " this month");
-        b.tvMonthNet.setTextColor(ContextCompat.getColor(requireContext(),
-                net >= 0 ? R.color.accent_green : R.color.accent_red));
-        b.tvIncome.setText(CurrencyUtils.format(monthIncome));
-        b.tvExpenses.setText(CurrencyUtils.format(monthExpense));
+        b.tvMonthNet.setText(TextUtils.concat(
+                (net >= 0 ? "+" : "-") + " ",
+                CurrencyUtils.styled(Math.abs(net)),
+                " this month"));
+        int trendColor = ContextCompat.getColor(requireContext(),
+                net >= 0 ? R.color.accent_green : R.color.accent_red);
+        b.tvMonthNet.setTextColor(trendColor);
+        b.ivTrend.setImageResource(net >= 0 ? R.drawable.ic_arrow_up_right : R.drawable.ic_arrow_down_left);
+        b.ivTrend.setColorFilter(trendColor);
+        b.tvIncome.setText(CurrencyUtils.styled(monthIncome));
+        b.tvExpenses.setText(CurrencyUtils.styled(monthExpense));
 
         // Monthly spending card
         double budget = db.sumBudgets(uid, m, y);
         double remaining = budget - monthExpense;
         double pct = budget > 0 ? monthExpense / budget * 100 : 0;
-        b.tvSpent.setText(CurrencyUtils.format(monthExpense));
-        b.tvBudget.setText(budget > 0 ? CurrencyUtils.format(budget) : "Not set");
+        b.tvSpent.setText(CurrencyUtils.styled(monthExpense));
+        b.tvBudget.setText(budget > 0 ? CurrencyUtils.styled(budget) : "Not set");
         b.tvSpendPct.setText(budget > 0 ? Math.round(pct) + "%" : "—");
+        b.tvSpendPct.setTextColor(UiUtils.colorForPercent(requireContext(), pct));
         if (budget > 0) {
-            b.tvRemaining.setText((remaining < 0 ? "-" : "") + CurrencyUtils.format(Math.abs(remaining)));
-            b.tvRemaining.setTextColor(ContextCompat.getColor(requireContext(),
-                    remaining < 0 ? R.color.accent_red : R.color.accent_green));
+            b.tvRemaining.setText(remaining < 0
+                    ? CurrencyUtils.styledSigned(Math.abs(remaining), false)
+                    : CurrencyUtils.styled(remaining));
+            b.tvRemaining.setTextColor(UiUtils.colorForPercent(requireContext(), pct));
         } else {
             b.tvRemaining.setText("—");
             b.tvRemaining.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary));
@@ -126,6 +138,19 @@ public class HomeFragment extends Fragment {
 
         // Notification dot
         b.viewDot.setVisibility(db.unreadNotificationCount(uid) > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private void showProfileMenu(View anchor) {
+        PopupMenu menu = new PopupMenu(requireContext(), anchor);
+        menu.getMenu().add("Log out");
+        menu.setOnMenuItemClickListener(item -> {
+            if ("Log out".contentEquals(item.getTitle())) {
+                confirmLogout();
+                return true;
+            }
+            return false;
+        });
+        menu.show();
     }
 
     private void confirmLogout() {
