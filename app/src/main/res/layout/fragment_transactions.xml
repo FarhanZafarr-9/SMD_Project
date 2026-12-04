@@ -198,11 +198,11 @@
                     android:id="@+id/chipAll"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingStart="14dp"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="5dp"
-                    android:textSize="13sp" />
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/chipCategory"
@@ -212,11 +212,11 @@
                     android:drawableEnd="@drawable/ic_arrow_drop_down"
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/text_primary"
-                    android:paddingStart="14dp"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="5dp"
-                    android:textSize="13sp" />
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/chipMonth"
@@ -226,11 +226,11 @@
                     android:drawableEnd="@drawable/ic_arrow_drop_down"
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/text_primary"
-                    android:paddingStart="14dp"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="5dp"
-                    android:textSize="13sp" />
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/chipDate"
@@ -240,11 +240,11 @@
                     android:drawableEnd="@drawable/ic_arrow_drop_down"
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/text_primary"
-                    android:paddingStart="14dp"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="5dp"
-                    android:textSize="13sp" />
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:textSize="12sp" />
             </LinearLayout>
         </HorizontalScrollView>
 
