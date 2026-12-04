@@ -1,10 +1,12 @@
 package com.example.pennytrack.ui.adapters;
 
 import android.graphics.Typeface;
+import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -37,11 +39,11 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
         notifyDataSetChanged();
     }
 
-    private static String emoji(String type) {
-        if (Constants.N_BUDGET_EXCEEDED.equals(type)) return "🚨";
-        if (Constants.N_BUDGET_80.equals(type)) return "⚠️";
-        if (Constants.N_REMINDER.equals(type)) return "⏰";
-        return "📊";
+    private static int iconForType(String type) {
+        if (Constants.N_BUDGET_EXCEEDED.equals(type)) return R.drawable.ic_expenses;
+        if (Constants.N_BUDGET_80.equals(type)) return R.drawable.ic_budgets;
+        if (Constants.N_REMINDER.equals(type)) return R.drawable.ic_calendar;
+        return R.drawable.ic_reports;
     }
 
     @NonNull
@@ -54,15 +56,15 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
     @Override
     public void onBindViewHolder(@NonNull Holder h, int position) {
         AppNotification n = items.get(position);
-        h.emoji.setText(emoji(n.type));
+        h.ivIcon.setImageResource(iconForType(n.type));
         h.title.setText(n.title);
         h.title.setTypeface(null, n.read ? Typeface.NORMAL : Typeface.BOLD);
         h.message.setText(n.message);
-        h.time.setText(android.text.format.DateUtils.getRelativeTimeSpanString(
-                n.createdAt, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS));
+        h.time.setText(DateUtils.getRelativeTimeSpanString(
+                n.createdAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
         h.unread.setVisibility(n.read ? View.GONE : View.VISIBLE);
-        h.btnRead.setAlpha(n.read ? 0.35f : 1f);
-        h.btnRead.setContentDescription(n.read ? "Mark as unread" : "Mark as read");
+        h.btnRead.setVisibility(n.read ? View.GONE : View.VISIBLE);
+        h.btnDelete.setAlpha(n.read ? 0.85f : 0.6f);
         h.btnRead.setOnClickListener(v -> listener.onToggleRead(n));
         h.btnDelete.setOnClickListener(v -> listener.onDelete(n));
     }
@@ -73,13 +75,14 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
     }
 
     static class Holder extends RecyclerView.ViewHolder {
-        final TextView emoji, title, message, time;
+        final ImageView ivIcon;
+        final TextView title, message, time;
         final View unread;
         final ImageButton btnRead, btnDelete;
 
         Holder(View v) {
             super(v);
-            emoji = v.findViewById(R.id.tvEmoji);
+            ivIcon = v.findViewById(R.id.ivIcon);
             title = v.findViewById(R.id.tvTitle);
             message = v.findViewById(R.id.tvMessage);
             time = v.findViewById(R.id.tvTime);
