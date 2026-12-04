@@ -1,8 +1,10 @@
 package com.example.pennytrack.ui.adapters;
 
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -12,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.pennytrack.R;
 import com.example.pennytrack.models.Budget;
+import com.example.pennytrack.utils.CategoryIcons;
 import com.example.pennytrack.utils.CurrencyUtils;
 import com.example.pennytrack.utils.UiUtils;
 
@@ -50,19 +53,23 @@ public class BudgetAdapter extends RecyclerView.Adapter<BudgetAdapter.Holder> {
         double pct = b.amount > 0 ? b.spent / b.amount * 100 : 0;
         double remaining = b.amount - b.spent;
 
-        h.icon.setText(b.categoryIcon == null || b.categoryIcon.isEmpty() ? "💰" : b.categoryIcon);
+        h.icon.setImageResource(CategoryIcons.drawableFor(b.categoryIcon, b.categoryName));
+        h.icon.setColorFilter(ContextCompat.getColor(c, R.color.text_primary));
         h.name.setText(b.categoryName);
-        h.spent.setText("Spent: " + CurrencyUtils.format(b.spent) + " / " + CurrencyUtils.format(b.amount));
+        h.spent.setText(TextUtils.concat("Spent: ", CurrencyUtils.styled(b.spent),
+                " / ", CurrencyUtils.styled(b.amount)));
         h.pct.setText(Math.round(pct) + "%");
+        h.pct.setTextColor(UiUtils.colorForPercent(c, pct));
         UiUtils.bindProgress(h.progress, pct);
 
+        int ruleColor = UiUtils.colorForPercent(c, pct);
         if (remaining >= 0) {
-            h.remaining.setText(CurrencyUtils.format(remaining));
-            h.remaining.setTextColor(ContextCompat.getColor(c, R.color.accent_green));
+            h.remaining.setText(CurrencyUtils.styled(remaining));
+            h.remaining.setTextColor(ruleColor);
             h.remainingLabel.setText("remaining");
-            h.remainingLabel.setTextColor(ContextCompat.getColor(c, R.color.accent_green));
+            h.remainingLabel.setTextColor(ruleColor);
         } else {
-            h.remaining.setText("+" + CurrencyUtils.format(-remaining));
+            h.remaining.setText(CurrencyUtils.styledSigned(-remaining, false));
             h.remaining.setTextColor(ContextCompat.getColor(c, R.color.accent_red));
             h.remainingLabel.setText("over limit");
             h.remainingLabel.setTextColor(ContextCompat.getColor(c, R.color.accent_red));
@@ -73,10 +80,12 @@ public class BudgetAdapter extends RecyclerView.Adapter<BudgetAdapter.Holder> {
             h.badge.setVisibility(View.VISIBLE);
             h.badge.setText("Over limit");
             h.badge.setTextColor(ContextCompat.getColor(c, R.color.accent_red));
+            h.badge.setBackgroundResource(R.drawable.bg_badge_danger);
         } else if (pct >= 80) {
             h.badge.setVisibility(View.VISIBLE);
             h.badge.setText("Near limit");
             h.badge.setTextColor(ContextCompat.getColor(c, R.color.warning));
+            h.badge.setBackgroundResource(R.drawable.bg_badge);
         } else {
             h.badge.setVisibility(View.GONE);
         }
@@ -89,12 +98,13 @@ public class BudgetAdapter extends RecyclerView.Adapter<BudgetAdapter.Holder> {
     }
 
     static class Holder extends RecyclerView.ViewHolder {
-        final TextView icon, name, badge, spent, remaining, remainingLabel, pct;
+        final ImageView icon;
+        final TextView name, badge, spent, remaining, remainingLabel, pct;
         final ProgressBar progress;
 
         Holder(View v) {
             super(v);
-            icon = v.findViewById(R.id.tvIcon);
+            icon = v.findViewById(R.id.ivIcon);
             name = v.findViewById(R.id.tvName);
             badge = v.findViewById(R.id.tvBadge);
             spent = v.findViewById(R.id.tvSpent);

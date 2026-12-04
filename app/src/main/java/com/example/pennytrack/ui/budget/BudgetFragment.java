@@ -1,13 +1,13 @@
 package com.example.pennytrack.ui.budget;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -92,12 +92,14 @@ public class BudgetFragment extends Fragment {
         double remaining = allocated - totalExpenses;
         double pct = allocated > 0 ? totalExpenses / allocated * 100 : 0;
 
-        b.tvAllocated.setText(CurrencyUtils.format(allocated));
-        b.tvSpent.setText(CurrencyUtils.format(totalExpenses));
-        b.tvRemaining.setText((remaining < 0 ? "-" : "") + CurrencyUtils.format(Math.abs(remaining)));
-        b.tvRemaining.setTextColor(ContextCompat.getColor(requireContext(),
-                remaining < 0 ? R.color.accent_red : R.color.accent_green));
+        b.tvAllocated.setText(CurrencyUtils.styled(allocated));
+        b.tvSpent.setText(CurrencyUtils.styled(totalExpenses));
+        b.tvRemaining.setText(remaining < 0
+                ? CurrencyUtils.styledSigned(Math.abs(remaining), false)
+                : CurrencyUtils.styled(remaining));
+        b.tvRemaining.setTextColor(UiUtils.colorForPercent(requireContext(), pct));
         b.tvOverallPct.setText(Math.round(pct) + "%");
+        b.tvOverallPct.setTextColor(UiUtils.colorForPercent(requireContext(), pct));
         UiUtils.bindProgress(b.progressOverall, pct);
 
         b.tvCategoryCount.setText(budgets.size() + (budgets.size() == 1 ? " category" : " categories"));
