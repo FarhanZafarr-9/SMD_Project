@@ -104,7 +104,18 @@ public class RegisterActivity extends AppCompatActivity {
         auth.createUserWithEmailAndPassword(email, pass).addOnCompleteListener(task -> {
             if (!task.isSuccessful()) {
                 setLoading(false);
-                String msg = task.getException() != null ? task.getException().getMessage() : "Registration failed";
+                Exception e = task.getException();
+                String msg = "Registration failed. Please check your details and try again.";
+                if (e != null) {
+                    String err = e.getMessage() != null ? e.getMessage().toLowerCase() : "";
+                    if (err.contains("email") && (err.contains("in use") || err.contains("already"))) {
+                        msg = "An account with this email already exists.";
+                    } else if (err.contains("password")) {
+                        msg = "Password should be at least 6 characters.";
+                    } else if (err.contains("network") || err.contains("connection")) {
+                        msg = "Network error. Please check your internet connection.";
+                    }
+                }
                 Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
                 return;
             }
@@ -123,7 +134,8 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void setLoading(boolean loading) {
-        b.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
         b.btnRegister.setEnabled(!loading);
+        b.btnRegister.setText(loading ? "" : "Create account");
+        b.btnProgress.setVisibility(loading ? View.VISIBLE : View.GONE);
     }
 }
