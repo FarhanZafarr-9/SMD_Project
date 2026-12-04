@@ -31,6 +31,11 @@
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:backgroundDimAmount">0.6</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PennyTrack.Dialog</item>
+    </style>
+
+    <style name="ShapeAppearance.PennyTrack.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">20dp</item>
     </style>
 
     <!-- Used by DatePickerDialog:  new DatePickerDialog(ctx, R.style.Theme_PennyTrack_DatePicker, ...) -->
